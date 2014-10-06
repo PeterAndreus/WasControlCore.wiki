@@ -1,5 +1,5 @@
 # **WASControl** 
-### Odlahcena verzia, urcena na tvorbu vlastnych scriptov
+#### Odlahcena verzia, urcena na tvorbu vlastnych scriptov
 
 Script umoznuje:
 * Bez zasahu uzivatela, pouzitim prepinacov
