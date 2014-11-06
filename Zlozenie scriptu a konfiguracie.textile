@@ -1,0 +1,74 @@
+h2. Zlozenie skriptu
+
+V git repozitari sa nachadza celkovo 5 suborov.
+Pre samotny beh skriptu je ale dolezity len wasDeployCore.sh, ostatne maju doplnkovy vyznam:
+
+*wasDeployCore.sh* - hlavny spustatelny script
+*guiConfig* - doplnkovy script, v ktorom je implementovane GUI a jeho ovladanie
+*global.config* - hlavny konfiguracny subor, obsahuje dolezite premenne pre beh skriptu, avsak pri deploymente bez GUI je sekundarny, hlavnymi sa stavaju konfiguracne subory pre deployment
+*metis.config* - ukazkovy konfiguracny subor pre deployment EAR
+*metisWar.config* - ukazkovy konfiguracny subor pre deployment WAR
+
+h2. Vysvetlenie jednotlivych konfiguracii:
+
+h3. global.config
+
+*VERSION* -verzia aplikacii
+*WAS_HOST* -URL na server s WAS
+*WAS_HOST_USER* -uzivatel na server s WAS
+*WAS_PROFILE* -nazov profilu na WAS
+*WAS_CELL* -nazov cell na WAS
+*WAS_NODE* -nazov node na WAS
+*WAS_SERVER* -nazov server na WAS
+*WAS_USER* -uzivatel na WAS
+*WAS_PASS* -heslo uzivatela na WAS
+*WAS_CLUSTER* -nastavenie clusteru, pokial sa vyplni automaticky script berie cluster
+*WAS_REMOTE_TMP_DIR* -temporarne miesto na posielanie EAR
+*WAS_SERVER_DIR* -cesta k WAS na serveri
+*WAS_BIN_DIR* -cesta k admin scriptom na WAS
+*PORTAL_HOST* -URL na server s Portalom
+*PORTAL_HOST_USER* -uzivatel na server s Portalom 
+*PORTAL_USER* -uzivatel na Portali
+*PORTAL_PASS* -heslo uzivatela na Portali
+*PORTAL_SERVER_DIR* -cesta k Portalu na serveri
+*PORTAL_CELL* -nazov cell na Portali
+*SHARED_JAR_FOLDER* -cesta k ulozenym zdielanym .jar knizniciam
+*PATH_TO_EJB_FILES* -cesta k ulozenym ejb suborom pre porovnavac
+*LOCAL_EJB_URL* -retazec na porvnanie pri kontrole EJB
+*REMOTE_EJB_URL_PORTAL* -retazec pre nahradenie pri Portal EJB
+*REMOTE_EJB_URL_WAS* -retazec pre nahradenie pri WAS EJB
+*WPS_ADMIN_URL* -URL na config portalu
+
+h3. metis.config
+
+Vacsina nastaveni kopiruje globalnu konfiguraciu, nachadza sa tu pre pripadnu potrebu deploymentu na inu konfiguraciu.
+
+*APP_EAR* -nazov EAR aplikacie
+*APP_PATH* -cesta na priecinok kde sa nachadza EAR
+*APP_NAME* -nazov aplikacie
+*APP_SERVICE_NAME_1* -nazov aplikacie zabalene v EAR -> potrebne pre deployment
+*APP_SERVICE_MODULE_1* -JAR aplikacie zabalene v EAR -> potrebne pre deployment
+*MODULES_TO_SERVER_NAMES* -pole s nazvami aplikacii
+*MODULES_TO_SERVER_VALUES* -pole s JAR aplikacii
+
++Pri tvorbe konfiguracii je dolezite vytvorit premenne s nazvami a samostatnymi aplikaciami, ktore *MUSIA* byt zahrnute v dvoch poliach na konci. Tieto polia sa nasledne pri deploymente parsuju a na ich zaklade sa nasadzuju jednotlive podaplikacie+
+
+h3. metisWar.config
+
+*APP_PATH* -cesta na priecinok kde sa nachadza EAR
+*APP_NAME* -nazov aplikacie
+*APP_MODULE* -nazov modulu pre update
+*APP_WEBMOD* -nazov webmodu pre update
+
+h3. jar.config
+
+V konfiguracnom skripte pre nahradu JAR suborov musi byt definovane JARko ako Bash pole.
+Jednotlive pole musi obsahovat 4 zlozky a to:
+# Nazov jar
+# Cesta k jar
+# Server na odoslanie
+# Cesta na serveri 
+
+Vysledne pole teda bude vypadat nasledovne:
+??ISIS_SEC=(IsisSecurityProject-1.21.0.jar /cesta/k/jar/suboru/ root@portal.microcomp.sk /opt/IBM/WebSphere/PortalServer/shared/ext/)??
+Nazvy premennych do ktorych sa polia ukladaju sa *NEMOZU* opakovat
