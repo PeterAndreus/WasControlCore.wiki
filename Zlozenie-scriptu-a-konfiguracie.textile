@@ -1,0 +1,36 @@
+h2. Zlozenie skriptu
+
+V git repozitari sa nachadza celkovo 5 suborov.
+Pre samotny beh skriptu je ale dolezity len wasDeployCore.sh, ostatne maju doplnkovy vyznam:
+
+*wasDeployCore.sh* - hlavny spustatelny script
+*guiConfig* - doplnkovy script, v ktorom je implementovane GUI a jeho ovladanie
+*global.config* - hlavny konfiguracny subor, obsahuje dolezite premenne pre beh skriptu, avsak pri deploymente bez GUI je sekundarny, hlavnymi sa stavaju konfiguracne subory pre deployment
+*metis.config* - ukazkovy konfiguracny subor pre deployment EAR
+*metisWar.config* - ukazkovy konfiguracny subor pre deployment 
+
+*VERSION* -verzia aplikacii
+*WAS_HOST* -URL na server s WAS
+*WAS_HOST_USER* -uzivatel na server s WAS
+*WAS_PROFILE* -nazov profilu na WAS
+*WAS_CELL* -nazov cell na WAS
+*WAS_NODE* -nazov node na WAS
+*WAS_SERVER* -nazov server na WAS
+*WAS_USER* -uzivatel na WAS
+*WAS_PASS* -heslo uzivatela na WAS
+*WAS_CLUSTER* -nastavenie clusteru, pokial sa vyplni automaticky script berie cluster
+*WAS_REMOTE_TMP_DIR* -temporarne miesto na posielanie EAR
+*WAS_SERVER_DIR* -cesta k WAS na serveri
+*WAS_BIN_DIR* -cesta k admin scriptom na WAS
+*PORTAL_HOST* -URL na server s Portalom
+*PORTAL_HOST_USER* -uzivatel na server s Portalom 
+*PORTAL_USER* -uzivatel na Portali
+*PORTAL_PASS* -heslo uzivatela na Portali
+*PORTAL_SERVER_DIR* -cesta k Portalu na serveri
+*PORTAL_CELL* -nazov cell na Portali
+
+*PATH_TO_EJB_FILES* -cesta k ulozenym ejb suborom pre porovnavac
+*LOCAL_EJB_URL* -retazec na porvnanie pri kontrole EJB
+*REMOTE_EJB_URL_PORTAL* -retazec pre nahradenie pri Portal EJB
+*REMOTE_EJB_URL_WAS* -retazec pre nahradenie pri WAS EJB
+*WPS_ADMIN_URL* -URL na config portalu
